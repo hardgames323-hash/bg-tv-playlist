@@ -1,163 +1,160 @@
 #EXTM3U
 
-#EXTINF:-1 tvg-name="bTV HD", bTV HD
-https://cdn5.glebul.com/hls/hd-btv-hd/index.m3u8?e=1796317296&hash=4cowk7jb9gtAAR99J_x_Cg|Referer=https://www.seirsanduk.online/
-
 #EXTINF:-1 tvg-name="NOVA TV HD", NOVA TV HD
-https://cdn5.glebul.com/hls/hd-nova-tv-hd/index.m3u8?e=1796317305&hash=SnzdoeCpobGdKSeF2MWB3A|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-nova-tv-hd/index.m3u8?e=1796320899&hash=B3UZXcLdUXKr9_yEBdBOuw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Viasat Explore HD", Viasat Explore HD
-https://cdn5.glebul.com/hls/hd-viasat-explore-hd/index.m3u8?e=1796317312&hash=Ed2IgxhrZ8GHEvV410IHag|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-viasat-explore-hd/index.m3u8?e=1796320906&hash=kEPMcSG_e-YpaiGysyOeAw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Travel Channel HD", Travel Channel HD
-https://cdn5.glebul.com/hls/hd-travel-channel-hd/index.m3u8?e=1796317319&hash=_3_rMf9rO9wj6hsv40BeZw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-travel-channel-hd/index.m3u8?e=1796320912&hash=jFbJwhHTmED9JeDEH3HCFA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 1 HD", BNT 1 HD
-https://cdn5.glebul.com/hls/hd-bnt-1-hd/index.m3u8?e=1796317327&hash=SgQudNrRAtWOqLkwSqpwyQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-bnt-1-hd/index.m3u8?e=1796320919&hash=LKjUv91yxQC2vg0RAgAzVQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="24 Kitchen HD", 24 Kitchen HD
-https://cdn5.glebul.com/hls/hd-24-kitchen-hd/index.m3u8?e=1796317335&hash=0bADsTg-3QctAEjUj7ITVA|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-24-kitchen-hd/index.m3u8?e=1796320925&hash=0Zk01Esc4V_-JANc2MKq2g|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 2", BNT 2
-https://cdn5.glebul.com/hls/bnt-2/index.m3u8?e=1796317343&hash=VCHM8fBZEqaXEqohpcJBPA|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/bnt-2/index.m3u8?e=1796320932&hash=Ylk8BVtW-1PRZ19a9Pt4SA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 3 HD", BNT 3 HD
-https://cdn5.glebul.com/hls/hd-bnt-3-hd/index.m3u8?e=1796317350&hash=Tg_11tiRdGy_VP1sfiDZbg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-bnt-3-hd/index.m3u8?e=1796320939&hash=OWOU-tZCtkXfcUBDmliZ4g|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Bulgaria ON AIR", Bulgaria ON AIR
-https://cdn5.glebul.com/hls/bulgaria-on-air/index.m3u8?e=1796317374&hash=6J1ElCez_nYM-Kd7gqzRvw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/bulgaria-on-air/index.m3u8?e=1796320952&hash=eeXIYq14d1FzhYDM3Fl9Ng|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Kanal 3", Kanal 3
-https://cdn5.glebul.com/hls/kanal-3/index.m3u8?e=1796317382&hash=7YWOAPU4EFiJcFJHk5mIzQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/kanal-3/index.m3u8?e=1796320958&hash=ZCpBSYLthxlmR2ZMQcnC7g|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Evrokom", Evrokom
-https://cdn5.glebul.com/hls/evrokom/index.m3u8?e=1796317389&hash=e5IzByWr_qlmxgvoJtHLxw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/evrokom/index.m3u8?e=1796320965&hash=Lye2Cij58o_G2WvqzdTTkw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nova News HD", Nova News HD
-https://cdn5.glebul.com/hls/hd-nova-news-hd/index.m3u8?e=1796317400&hash=WGeAVuCB6Mwnn95WPqPA8g|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-nova-news-hd/index.m3u8?e=1796320971&hash=AMMTEQJGF_ErMd3BLNINVQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Euronews Bulgaria HD", Euronews Bulgaria HD
-https://cdn5.glebul.com/hls/hd-euronews-bulgaria-hd/index.m3u8?e=1796317408&hash=kV6H6qPIXLPxbjMZRLBlAw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-euronews-bulgaria-hd/index.m3u8?e=1796320978&hash=0_MvCGQirSR6ET1mrGY7mw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="7/8 TV HD", 7/8 TV HD
-https://cdn5.glebul.com/hls/hd-78-tv-hd/index.m3u8?e=1796317417&hash=GD8rjawvP9KgyHGfevbf3A|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-78-tv-hd/index.m3u8?e=1796320984&hash=KZ5N0idjuwIGcBoG3p0_EQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="SKAT", SKAT
-https://cdn5.glebul.com/hls/skat/index.m3u8?e=1796317425&hash=ls8frDAzz1yO4fTrxfkO3A|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/skat/index.m3u8?e=1796320991&hash=lFESeV8NeWY3dRADRSrDXw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="VTK", VTK
-https://cdn5.glebul.com/hls/vtk/index.m3u8?e=1796317433&hash=i-2hcqJLlZzozyZRYBjtbA|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/vtk/index.m3u8?e=1796320997&hash=8jjG849B2SQvB1WgA9qE2A|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Comedy HD", bTV Comedy HD
-https://cdn5.glebul.com/hls/hd-btv-comedy-hd/index.m3u8?e=1796317441&hash=fHf9TcYQSGFOy-MPBtPO8A|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-btv-comedy-hd/index.m3u8?e=1796321004&hash=0K3itQTZLFRjzcmFB280vw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Action HD", bTV Action HD
-https://ro.glebul.com/hls/hd-btv-action-hd/index.m3u8?e=1796317449&hash=NIN4sKUTyrSYCJlvrWXA_g|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-btv-action-hd/index.m3u8?e=1796321010&hash=zVr8ACa88BSd91PNb1zz8A|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Cinema", bTV Cinema
-https://cdn5.glebul.com/hls/btv-cinema/index.m3u8?e=1796317458&hash=3uhSih-0mY66Fu_JQ_Qf5w|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/btv-cinema/index.m3u8?e=1796321017&hash=wSyp-HiimLFJvAadz1PS_Q|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Story", bTV Story
-https://cdn5.glebul.com/hls/btv-story/index.m3u8?e=1796317469&hash=_X7c61RfZg1a01Lfpnww0Q|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/btv-story/index.m3u8?e=1796321023&hash=KFunkC0-owfBPirdhLWkQg|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Kino Nova HD", Kino Nova HD
-https://cdn5.glebul.com/hls/hd-kino-nova-hd/index.m3u8?e=1796317476&hash=wU3fe4f6zlSE1Vylc47aQw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-kino-nova-hd/index.m3u8?e=1796321031&hash=aEoU_K-ndcjNIoeEl_YjIw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Family HD", Diema Family HD
-https://cdn5.glebul.com/hls/hd-diema-family-hd/index.m3u8?e=1796317484&hash=JKDgwMJ5-bbnJoiH0yxYJw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-diema-family-hd/index.m3u8?e=1796321039&hash=pMfUNqRYVN-qv8qrirG-3A|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Channel HD", STAR Channel HD
-https://cdn5.glebul.com/hls/hd-star-channel-hd/index.m3u8?e=1796317492&hash=4h3Xxws8I8upeP-Z4Kr-GQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-star-channel-hd/index.m3u8?e=1796321047&hash=0W7o3SAligvb10BdCuVOeg|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Crime HD", STAR Crime HD
-https://cdn5.glebul.com/hls/hd-star-crime-hd/index.m3u8?e=1796317500&hash=aj_VImchos-a-wffZ1Jlbg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-star-crime-hd/index.m3u8?e=1796321055&hash=Hfhl7YeEfE_KqvrxntO4sQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Life HD", STAR Life HD
-https://cdn5.glebul.com/hls/hd-star-life-hd/index.m3u8?e=1796317508&hash=-Ng5mKXXYyzryZcCTVokWQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-star-life-hd/index.m3u8?e=1796321063&hash=rich3fkwLN2ZrXECa794gQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN", AXN
-https://cdn5.glebul.com/hls/axn/index.m3u8?e=1796317523&hash=5lD-ESmA7O1sU8m3tFd7Tg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/axn/index.m3u8?e=1796321078&hash=BCxqglOod29Ujf3jeGN9Nw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN Black", AXN Black
-https://cdn5.glebul.com/hls/axn-black/index.m3u8?e=1796317530&hash=S2_TWEW6FCjs0MKwbYdEUg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/axn-black/index.m3u8?e=1796321086&hash=AKfcEtKxzwW-vC-jJlDzSQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN White", AXN White
-https://cdn5.glebul.com/hls/axn-white/index.m3u8?e=1796317537&hash=0a8o7gDZ5iHMKTyoIc8o4A|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/axn-white/index.m3u8?e=1796321094&hash=XiaYCtxsK688UqRqLsixog|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Discovery Channel HD", Discovery Channel HD
-https://cdn5.glebul.com/hls/hd-discovery-channel-hd/index.m3u8?e=1796317544&hash=UxL_DSAP-_SCJXmcYSMFIg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-discovery-channel-hd/index.m3u8?e=1796321101&hash=8edZakeNt8sKNnGEqE1bgA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nat Geo HD", Nat Geo HD
-https://cdn5.glebul.com/hls/hd-nat-geo-hd/index.m3u8?e=1796317551&hash=sm8c0ifEhut9TFbNfWovBQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-nat-geo-hd/index.m3u8?e=1796321109&hash=hIbwDdhR5VbfcyXgHKfKYQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nat Geo Wild HD", Nat Geo Wild HD
-https://cdn5.glebul.com/hls/hd-nat-geo-wild-hd/index.m3u8?e=1796317559&hash=rCaTnBtS591J7LTChmeHpQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-nat-geo-wild-hd/index.m3u8?e=1796321116&hash=HuiBgSXJeDLdpjZMjFjgww|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="ID Xtra HD", ID Xtra HD
-https://cdn5.glebul.com/hls/hd-id-xtra-hd/index.m3u8?e=1796317566&hash=MstztMSkO0ZQ8epYZO4BiQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-id-xtra-hd/index.m3u8?e=1796321124&hash=JcQpw9PP7PquCEjBiSXEqQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Travel TV", Travel TV
-https://cdn5.glebul.com/hls/travel-tv/index.m3u8?e=1796317574&hash=AHEZO4Q5fpRRgQDMEtSTdw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/travel-tv/index.m3u8?e=1796321131&hash=GD51PaSLEbkoggkbWvxmUA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Food Network HD", Food Network HD
-https://cdn5.glebul.com/hls/hd-food-network-hd/index.m3u8?e=1796317581&hash=2foyhVleNk7FrDDwTCz4KQ|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-food-network-hd/index.m3u8?e=1796321138&hash=RxBABpSHNeCbR3ugE610tA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="TLC", TLC
-https://cdn5.glebul.com/hls/tlc/index.m3u8?e=1796317588&hash=O0tb8O-L8-t9ktFKICY4Wg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/tlc/index.m3u8?e=1796321146&hash=jxf2A87jgKzVzw2Op1DlGg|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Code Fashion TV HD", Code Fashion TV HD
-https://cdn5.glebul.com/hls/hd-code-fashion-tv-hd/index.m3u8?e=1796317595&hash=-PJ6w1horcWjpur8RqFDFg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-code-fashion-tv-hd/index.m3u8?e=1796321153&hash=1qXjrlvNMVEiqIb8P9wbPg|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="City TV", City TV
-https://cdn5.glebul.com/hls/city-tv/index.m3u8?e=1796317603&hash=A6LLzlHXGNFjCR2qU6_JIg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/city-tv/index.m3u8?e=1796321160&hash=XzhGZkm0gh67Coms0Y9xcA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="The Voice", The Voice
-https://cdn5.glebul.com/hls/the-voice/index.m3u8?e=1796317610&hash=4U5q9lTy0rz2uRXaEDRdEg|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/the-voice/index.m3u8?e=1796321168&hash=H4CdnzCCpcbmqZ4DvXwudA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Planeta HD", Planeta HD
-https://cdn5.glebul.com/hls/hd-planeta-hd/index.m3u8?e=1796317618&hash=iIdpcTnhv-6LnbrMwgUY2w|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-planeta-hd/index.m3u8?e=1796321176&hash=2EBI-WhRWTUqZXWSqiB1Zw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="DSTV", DSTV
-https://cdn5.glebul.com/hls/dstv/index.m3u8?e=1796317625&hash=pW5p2DWhxrNL38UlUYQ2Pw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/dstv/index.m3u8?e=1796321183&hash=e5qbbvBSJmkl-AOQs1FOCg|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Bloomberg TV", Bloomberg TV
-https://cdn5.glebul.com/hls/bloomberg-tv/index.m3u8?e=1796317633&hash=2ylbQ7uU7nLiVvgd633G0w|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/bloomberg-tv/index.m3u8?e=1796321191&hash=-cLcLphJjzvyfzQmKvrk0A|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema HD", Diema HD
-https://cdn5.glebul.com/hls/hd-diema-hd/index.m3u8?e=1796317640&hash=U2AgUzoOAElmWJ94r056Xw|Referer=https://www.seirsanduk.online/
+https://cdn5.glebul.com/hls/hd-diema-hd/index.m3u8?e=1796321198&hash=zYRnZa6r4PK-hsEntAfTog|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport HD", Diema Sport HD
-https://ro.glebul.com/hls/hd-diema-sport-hd/index.m3u8?e=1796317648&hash=IeF70VdHfINuSH1rv4pYmQ|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-diema-sport-hd/index.m3u8?e=1796321205&hash=uN-7mWWx68s0fD0M_l62Ug|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport 2 HD", Diema Sport 2 HD
-https://ro.glebul.com/hls/hd-diema-sport-2-hd/index.m3u8?e=1796317655&hash=DGUiq20USyTN0q10YHp5PA|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-diema-sport-2-hd/index.m3u8?e=1796321213&hash=VKeghh4K8iBHjdMJKVzwPA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport 3 HD", Diema Sport 3 HD
-https://ro.glebul.com/hls/hd-diema-sport-3-hd/index.m3u8?e=1796317663&hash=1XE9PmhMm5JA0ERVLvzFag|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-diema-sport-3-hd/index.m3u8?e=1796321220&hash=NGwO0XoI0ZSsFg6EjInz_w|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 1 HD", Max Sport 1 HD
-https://ro.glebul.com/hls/hd-max-sport-1-hd/index.m3u8?e=1796317670&hash=2vbtE2eFfYutK-ufMi9MKw|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-max-sport-1-hd/index.m3u8?e=1796321228&hash=QCKfNf-_yzXyc_cD_cyrMA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 2 HD", Max Sport 2 HD
-https://ro.glebul.com/hls/hd-max-sport-2-hd/index.m3u8?e=1796317677&hash=c0igQbpESGNSIpLsxbyKOQ|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-max-sport-2-hd/index.m3u8?e=1796321235&hash=C8iJy5wwO_EMKd2yDIYxDA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 3 HD", Max Sport 3 HD
-https://ro.glebul.com/hls/hd-max-sport-3-hd/index.m3u8?e=1796317684&hash=GboNNMt-XZymzpz-8TyBgA|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-max-sport-3-hd/index.m3u8?e=1796321243&hash=kuI75p04fa-wmxMt6vZBtQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 4 HD", Max Sport 4 HD
-https://ro.glebul.com/hls/hd-max-sport-4-hd/index.m3u8?e=1796317692&hash=veMzLjpjRmKtQEFIJ6eMFQ|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-max-sport-4-hd/index.m3u8?e=1796321250&hash=yhJW8MJo6Gu6VEDijQnBAA|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nova Sport HD", Nova Sport HD
-https://ro.glebul.com/hls/hd-nova-sport-hd/index.m3u8?e=1796317699&hash=sioqOKC_-iWnooBLbcwPSQ|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-nova-sport-hd/index.m3u8?e=1796321258&hash=35TpkSUV1cqpGjETnLi-9A|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Ring BG HD", Ring BG HD
-https://ro.glebul.com/hls/hd-ring-bg-hd/index.m3u8?e=1796317706&hash=TaIVrKd-oyCjsksLi8bifw|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-ring-bg-hd/index.m3u8?e=1796321266&hash=pFGRM89ck_BRAjUjK52xbw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Eurosport 1 HD", Eurosport 1 HD
-https://ro.glebul.com/hls/hd-eurosport-1-hd/index.m3u8?e=1796317714&hash=v51j2q_MmAyi0yV6ii6Nbw|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-eurosport-1-hd/index.m3u8?e=1796321273&hash=7O9yCGLXdb_QJhOt69CXDw|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Eurosport 2 HD", Eurosport 2 HD
-https://ro.glebul.com/hls/hd-eurosport-2-hd/index.m3u8?e=1796317721&hash=16D8GUQWQY8fvJ20FzWTGA|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-eurosport-2-hd/index.m3u8?e=1796321281&hash=oYVpAfYCyYyX2P52Tef1lQ|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max One HD", Max One HD
-https://ro.glebul.com/hls/hd-max-one-hd/index.m3u8?e=1796317728&hash=LpXQUE43TsLIou_71oLYRg|Referer=https://www.seirsanduk.online/
+https://ro.glebul.com/hls/hd-max-one-hd/index.m3u8?e=1796321288&hash=c6ELr308AUPqhwn2eby9WQ|Referer=https://www.seirsanduk.online/
