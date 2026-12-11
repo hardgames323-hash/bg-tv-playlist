@@ -1,163 +1,169 @@
 #EXTM3U
 
 #EXTINF:-1 tvg-name="bTV HD", bTV HD
-https://cdn2.glebul.com/hls/hd-btv-hd/index.m3u8?e=1796986882&hash=xNMFCa745-2lSQznv_Tfeg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="NOVA TV HD", NOVA TV HD
-https://cdn2.glebul.com/hls/hd-nova-tv-hd/index.m3u8?e=1796986890&hash=gBddmAZZjB-GJUnlSpFZew|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Viasat Explore HD", Viasat Explore HD
-https://cdn2.glebul.com/hls/hd-viasat-explore-hd/index.m3u8?e=1796986896&hash=cObtFdjCxu1Xdx2YDGmOOA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Travel Channel HD", Travel Channel HD
-https://mx86.glebul.com/hls/hd-travel-channel-hd/index.m3u8?e=1796986903&hash=hluwbsJC3n6ydC1kWSKULg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 1 HD", BNT 1 HD
-https://cdn5.glebul.com/hls/hd-bnt-1-hd/index.m3u8?e=1796986909&hash=U6hg4gSOPF2xf3oEsMOJEQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="24 Kitchen HD", 24 Kitchen HD
-https://cdn5.glebul.com/hls/hd-24-kitchen-hd/index.m3u8?e=1796986916&hash=Fnp3_23icTwePZVGPn-uVg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 2", BNT 2
-https://cdn2.glebul.com/hls/bnt-2/index.m3u8?e=1796986922&hash=5STzKCu6AAN1qvaM8_ee6g|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="BNT 3 HD", BNT 3 HD
-https://cdn2.glebul.com/hls/hd-bnt-3-hd/index.m3u8?e=1796986929&hash=HfIwtCQcAQnP9vGmH4HmwA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="BNT 4", BNT 4
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Bulgaria ON AIR", Bulgaria ON AIR
-https://cdn2.glebul.com/hls/bulgaria-on-air/index.m3u8?e=1796986941&hash=vWcgeVtFcJRYDqdkSc4sWw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Kanal 3", Kanal 3
-https://cdn3.glebul.com/hls/kanal-3/index.m3u8?e=1796986948&hash=fJCznSdPMF8X2jypJdTt8w|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Evrokom", Evrokom
-https://cdn3.glebul.com/hls/evrokom/index.m3u8?e=1796986954&hash=5sYdeoZ2AMoADSVuXkpefA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nova News HD", Nova News HD
-https://cdn2.glebul.com/hls/hd-nova-news-hd/index.m3u8?e=1796986961&hash=WFlDXa7Sb9nKlM2KuKJt3g|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Euronews Bulgaria HD", Euronews Bulgaria HD
-https://cdn5.glebul.com/hls/hd-euronews-bulgaria-hd/index.m3u8?e=1796986967&hash=8oTNB7R0K8gAu62xq4TTBg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="7/8 TV HD", 7/8 TV HD
-https://cdn3.glebul.com/hls/hd-78-tv-hd/index.m3u8?e=1796986974&hash=GynGeb-UDnITbO3UlKh7LQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="SKAT", SKAT
-https://mx86.glebul.com/hls/skat/index.m3u8?e=1796986980&hash=uae-6VerycownWEIlVOMxw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="VTK", VTK
-https://cdn5.glebul.com/hls/vtk/index.m3u8?e=1796986986&hash=YkcORLda37ZjOR0ycGKBbQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Comedy HD", bTV Comedy HD
-https://cdn4.glebul.com/hls/hd-btv-comedy-hd/index.m3u8?e=1796986993&hash=LZNoL6h-k4PTGWanAkkI_g|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Action HD", bTV Action HD
-https://cdn8.stgledai.org/hls/hd-btv-action-hd/index.m3u8?e=1796986999&hash=ZlZjr-7dVd-q57dMfkREag|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Cinema", bTV Cinema
-https://cdn2.glebul.com/hls/btv-cinema/index.m3u8?e=1796987006&hash=rtpOn9ycM4DPHW-zgQxjfg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="bTV Story", bTV Story
-https://cdn2.glebul.com/hls/btv-story/index.m3u8?e=1796987013&hash=C_0xcCpm2dVDpLGIeTq4bQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Kino Nova HD", Kino Nova HD
-https://cdn5.glebul.com/hls/hd-kino-nova-hd/index.m3u8?e=1796987019&hash=rg8Zb2OGdMBQ6-BN_bE8DQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Family HD", Diema Family HD
-https://cdn2.glebul.com/hls/hd-diema-family-hd/index.m3u8?e=1796987026&hash=gkLFuxQTAzjSM85sBaNp6A|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Channel HD", STAR Channel HD
-https://cdn4.glebul.com/hls/hd-star-channel-hd/index.m3u8?e=1796987032&hash=y5DY8lJJdcSP-G6Jd97sNA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Crime HD", STAR Crime HD
-https://cdn2.glebul.com/hls/hd-star-crime-hd/index.m3u8?e=1796987039&hash=yBYqnP7DoP95_YbVu5avTw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Life HD", STAR Life HD
-https://cdn5.glebul.com/hls/hd-star-life-hd/index.m3u8?e=1796987045&hash=eEivczM2fiQngTnhDOX8gg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Epic Drama HD", Epic Drama HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN", AXN
-https://cdn5.glebul.com/hls/axn/index.m3u8?e=1796987058&hash=ZEvZ3OBRU8uUfgXVLNKFEQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN Black", AXN Black
-https://mx86.glebul.com/hls/axn-black/index.m3u8?e=1796987065&hash=s7bMYGlsuwUwauaCWMsXUg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="AXN White", AXN White
-https://cdn3.glebul.com/hls/axn-white/index.m3u8?e=1796987071&hash=LY7KnLs8J_HPPODvEVEOqQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Discovery Channel HD", Discovery Channel HD
-https://cdn4.glebul.com/hls/hd-discovery-channel-hd/index.m3u8?e=1796987078&hash=YOd124kQp4lBV3dv5-oImQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nat Geo HD", Nat Geo HD
-https://cdn5.glebul.com/hls/hd-nat-geo-hd/index.m3u8?e=1796987084&hash=5h5YuCK5mdJik92fJfzMlA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nat Geo Wild HD", Nat Geo Wild HD
-https://cdn4.glebul.com/hls/hd-nat-geo-wild-hd/index.m3u8?e=1796987091&hash=_MBNYCwTnz5VjlFYrmBr6g|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="ID Xtra HD", ID Xtra HD
-https://cdn4.glebul.com/hls/hd-id-xtra-hd/index.m3u8?e=1796987097&hash=w3FWdDsjyV2VI56c5LI5Zw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Travel TV", Travel TV
-https://cdn2.glebul.com/hls/travel-tv/index.m3u8?e=1796987104&hash=y_Hj8WgvFy9shkCdPfTP7Q|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Food Network HD", Food Network HD
-https://mx86.glebul.com/hls/hd-food-network-hd/index.m3u8?e=1796987111&hash=_VXFTz0Q8erPUXpA3jKpPA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="TLC", TLC
-https://cdn2.glebul.com/hls/tlc/index.m3u8?e=1796987117&hash=wLG7jBICBMp1v7fzXcNtkQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Code Fashion TV HD", Code Fashion TV HD
-https://mx86.glebul.com/hls/hd-code-fashion-tv-hd/index.m3u8?e=1796987124&hash=rLJyerCgmQiCJdGooSKT6Q|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="City TV", City TV
-https://cdn5.glebul.com/hls/city-tv/index.m3u8?e=1796987130&hash=_QLbYghwfPnooorvCoXI-w|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="The Voice", The Voice
-https://mx86.glebul.com/hls/the-voice/index.m3u8?e=1796987137&hash=UFjtaecTDyWKmZFA6tVwsw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Planeta HD", Planeta HD
-https://cdn3.glebul.com/hls/hd-planeta-hd/index.m3u8?e=1796987143&hash=_J5Kc0QxkTLoVa1U0AM8aA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="DSTV", DSTV
-https://cdn5.glebul.com/hls/dstv/index.m3u8?e=1796987150&hash=Stb2x1kRiVzNcZN80gqk1A|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Bloomberg TV", Bloomberg TV
-https://mx86.glebul.com/hls/bloomberg-tv/index.m3u8?e=1796987156&hash=NjL9DTkI_BBbDmzJ3AZOkg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema HD", Diema HD
-https://cdn5.glebul.com/hls/hd-diema-hd/index.m3u8?e=1796987163&hash=Kn0FHrjYRqK8VpMQbBPZiw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport HD", Diema Sport HD
-https://cdn8.stgledai.org/hls/hd-diema-sport-hd/index.m3u8?e=1796987169&hash=0KOWNYYNSxTq9D7hTHCPGw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport 2 HD", Diema Sport 2 HD
-https://cdn8.stgledai.org/hls/hd-diema-sport-2-hd/index.m3u8?e=1796987176&hash=D7h95ubmBmnd8RhAtxryJA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Diema Sport 3 HD", Diema Sport 3 HD
-https://cdn8.stgledai.org/hls/hd-diema-sport-3-hd/index.m3u8?e=1796987183&hash=UiZkAC3nTWXm5YVYyrq5DA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 1 HD", Max Sport 1 HD
-https://cdn8.stgledai.org/hls/hd-max-sport-1-hd/index.m3u8?e=1796987189&hash=Ub0QIQc_fy3gcM_ku6SPSA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 2 HD", Max Sport 2 HD
-https://cdn8.stgledai.org/hls/hd-max-sport-2-hd/index.m3u8?e=1796987196&hash=6HBAiggDEJbA3TRKw9aZtw|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 3 HD", Max Sport 3 HD
-https://cdn8.stgledai.org/hls/hd-max-sport-3-hd/index.m3u8?e=1796987202&hash=j40na_0MNn8swoY26pordA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max Sport 4 HD", Max Sport 4 HD
-https://cdn8.stgledai.org/hls/hd-max-sport-4-hd/index.m3u8?e=1796987209&hash=uGVYhQQmaem_O_UMUSaVQg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nova Sport HD", Nova Sport HD
-https://cdn8.stgledai.org/hls/hd-nova-sport-hd/index.m3u8?e=1796987215&hash=mLEhQexaN2f6WNcEZq3Uvg|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Ring BG HD", Ring BG HD
-https://cdn8.stgledai.org/hls/hd-ring-bg-hd/index.m3u8?e=1796987222&hash=dDPSq0d7hgz09x6O3HjoLA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Eurosport 1 HD", Eurosport 1 HD
-https://cdn8.stgledai.org/hls/hd-eurosport-1-hd/index.m3u8?e=1796987228&hash=xSbC1XUMRwBEsChAJHZyJQ|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Eurosport 2 HD", Eurosport 2 HD
-https://cdn8.stgledai.org/hls/hd-eurosport-2-hd/index.m3u8?e=1796987235&hash=upYKj1uB3z3sTd1ScTJizA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max One HD", Max One HD
-https://cdn8.stgledai.org/hls/hd-max-one-hd/index.m3u8?e=1796987241&hash=vOdC4EXfFI5hRgYGimO3jA|Referer=https://www.seirsanduk.online/
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
