@@ -24,6 +24,15 @@ https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://w
 #EXTINF:-1 tvg-name="BNT 3 HD", BNT 3 HD
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
+#EXTINF:-1 tvg-name="BNT 4", BNT 4
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Bulgaria ON AIR", Bulgaria ON AIR
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Kanal 3", Kanal 3
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
 #EXTINF:-1 tvg-name="Evrokom", Evrokom
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
@@ -61,6 +70,27 @@ https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://w
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="STAR Channel HD", STAR Channel HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="STAR Crime HD", STAR Crime HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="STAR Life HD", STAR Life HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Epic Drama HD", Epic Drama HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="AXN", AXN
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="AXN Black", AXN Black
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="AXN White", AXN White
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Discovery Channel HD", Discovery Channel HD
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nat Geo HD", Nat Geo HD
@@ -124,6 +154,15 @@ https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://w
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Nova Sport HD", Nova Sport HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Ring BG HD", Ring BG HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Eurosport 1 HD", Eurosport 1 HD
+https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
+
+#EXTINF:-1 tvg-name="Eurosport 2 HD", Eurosport 2 HD
 https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8|Referer=https://www.seirsanduk.online/
 
 #EXTINF:-1 tvg-name="Max One HD", Max One HD
