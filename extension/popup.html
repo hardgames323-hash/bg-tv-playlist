@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SeirSanduk M3U8 Collector</title>
+  <style>
+    body {
+      width: 380px;
+      margin: 0;
+      padding: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #12141a;
+      color: #e6e9ef;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .badge {
+      background: #2b3245;
+      color: #8ab4f8;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+    }
+    .card {
+      background: #1b1f2a;
+      border: 1px solid #2b3245;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .label {
+      font-size: 11px;
+      color: #9aa4b8;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      word-break: break-all;
+      background: #0f1117;
+      padding: 6px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+      max-height: 54px;
+      overflow-y: auto;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #2b5ce6;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: 1;
+    }
+    button:hover { background: #3b6cf5; }
+    button.secondary { background: #2b3245; color: #e6e9ef; }
+    button.secondary:hover { background: #384159; }
+    button.danger { background: #a83232; }
+    button.danger:hover { background: #c43e3e; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .list {
+      max-height: 170px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 0;
+      border-bottom: 1px solid #252a38;
+      gap: 6px;
+    }
+    .item-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .item-url {
+      color: #7dd3fc;
+      font-size: 11px;
+      max-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-btn {
+      flex: 0;
+      padding: 3px 7px;
+      font-size: 11px;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      background: #0f1117;
+      border: 1px solid #2b3245;
+      color: #e6e9ef;
+      border-radius: 5px;
+      padding: 6px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .status {
+      font-size: 11px;
+      color: #86efac;
+      margin-top: 6px;
+      min-height: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    SeirSanduk M3U8 Collector
+    <span class="badge" id="countBadge">0 saved</span>
+  </h1>
+
+  <div class="card">
+    <div class="label">Current Tab Stream</div>
+    <div id="currentStreamBox" class="mono">Open a channel on seirsanduk.us and click Play...</div>
+    <div class="row">
+      <button id="copyCurrentBtn" class="secondary" disabled>Copy .m3u8</button>
+      <button id="copyCurrentEntryBtn" class="secondary" disabled>Copy M3U Entry</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Auto-Collect All Channels</div>
+    <div id="scanStatus" style="margin-bottom: 6px; color: #cbd5e1;">Idle (66 channels ready)</div>
+    <div class="row">
+      <button id="startScanBtn">Scan All Channels</button>
+      <button id="stopScanBtn" class="danger" style="display:none;">Stop Scan</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>Captured Channels</span>
+      <button id="clearBtn" class="secondary mini-btn">Clear</button>
+    </div>
+    <div id="channelList" class="list"></div>
+  </div>
+
+  <div class="card">
+    <div class="label">Export Playlist</div>
+    <div class="row" style="margin-bottom: 8px;">
+      <button id="downloadBtn">Download playlist.m3u</button>
+      <button id="copyAllBtn" class="secondary">Copy All</button>
+    </div>
+    <details>
+      <summary style="cursor:pointer;color:#9aa4b8;font-size:12px;">Optional: Push directly to GitHub</summary>
+      <div style="margin-top:8px;">
+        <input id="ghRepo" type="text" placeholder="owner/repo (e.g. hardgames323-hash/bg-tv-playlist)" />
+        <input id="ghToken" type="password" placeholder="GitHub Personal Access Token (repo scope)" />
+        <button id="pushGhBtn" class="secondary" style="width:100%;">Push playlist.m3u to GitHub</button>
+      </div>
+    </details>
+    <div id="exportStatus" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

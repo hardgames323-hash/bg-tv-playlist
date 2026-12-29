@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "SeirSanduk M3U8 Collector",
+  "version": "1.0.0",
+  "description": "Automatically sniffs .m3u8 stream links on seirsanduk.us / seirsanduk.online and exports playlist.m3u.",
+  "permissions": [
+    "webRequest",
+    "tabs",
+    "scripting",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SeirSanduk M3U8 Collector"
+  }
+}
