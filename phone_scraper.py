@@ -1,16 +1,11 @@
 import os
 import sys
-from scraper import build_playlist
+from scraper import build_playlist, write_playlist
 
 
 def update_and_push(push=True):
-    entries = build_playlist()
-    if not entries:
-        print("\nNo links captured. Exiting without uploading.")
+    if not write_playlist(build_playlist()):
         return
-
-    with open("playlist.m3u", "w", encoding="utf-8") as f:
-        f.write("#EXTM3U\n\n" + "\n\n".join(entries) + "\n")
 
     if push and not os.environ.get("GITHUB_ACTIONS"):
         print("\nUploading to GitHub from Phone...")

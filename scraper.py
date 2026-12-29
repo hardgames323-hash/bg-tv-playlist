@@ -1,11 +1,23 @@
 import concurrent.futures
 import os
 import re
+import socket
 import sys
+import time
+import urllib.error
 import urllib.request
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
-IPTV_ORG_BG_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
+IPTV_ORG_BG_URLS = [
+    "https://iptv-org.github.io/iptv/countries/bg.m3u",
+    # Same data straight from the source repository, if GitHub Pages is down.
+    "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/bg.m3u",
+]
+PLAYLIST_FILE = "playlist.m3u"
+
+# Never replace the playlist if a run finds fewer than this share of the
+# channels it currently holds: that means the run failed, not the channels.
+MIN_KEEP_RATIO = 0.5
 DEFAULT_USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
@@ -53,7 +65,7 @@ CURATED_CHANNELS = [
     ("TLC", ["tlc"]),
     ("Code Fashion TV HD", ["code fashion tv (1080p)", "code fashion tv"]),
     ("City TV", ["city tv (bulgaria) (576p) [not 24/7]", "city tv"]),
-    ("The Voice", ["the voice (720p)", "the voice"]),
+    ("The Voice", ["the voice", "the voice tv"]),
     ("Planeta HD", ["planeta"]),
     ("DSTV", ["dstv (bulgaria) (614p) [not 24/7]", "dstv"]),
     ("Bloomberg TV", ["bloomberg tv bulgaria", "bloomberg tv"]),
@@ -80,13 +92,23 @@ FALLBACK_STREAMS = {
     ),
 }
 
+OK, BLOCKED, DEAD = "ok", "blocked", "dead"
+
 
 def fetch_iptv_org_channels():
-    req = urllib.request.Request(
-        IPTV_ORG_BG_URL, headers={"User-Agent": DEFAULT_USER_AGENT}
-    )
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        text = resp.read().decode("utf-8", errors="ignore")
+    text = ""
+    for source in IPTV_ORG_BG_URLS:
+        try:
+            req = urllib.request.Request(
+                source, headers={"User-Agent": DEFAULT_USER_AGENT}
+            )
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                text = resp.read().decode("utf-8", errors="ignore")
+        except Exception as exc:
+            print(f"  could not read {source}: {exc}")
+            continue
+        if "#EXTINF" in text:
+            break
 
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     channels = []
@@ -115,65 +137,78 @@ def fetch_iptv_org_channels():
     return channels
 
 
-def check_stream(url, opts=None):
+def normalize(name):
+    """'BNT 1 (Bulgaria) (1080p) [Not 24/7]' -> 'bnt 1'"""
+    return re.sub(r"\s*(\([^)]*\)|\[[^\]]*\])", "", name).strip().lower()
+
+
+def stream_request(url, opts=None):
+    """Split an entry into (plain url, headers) - the headers the player must send."""
     headers = {"User-Agent": DEFAULT_USER_AGENT}
-    raw_url = url
-    if "|" in url:
-        raw_url, header_str = url.split("|", 1)
-        for pair in header_str.split("&"):
-            if "=" in pair:
-                k, v = pair.split("=", 1)
-                headers[k.strip()] = v.strip()
+    for opt in opts or []:
+        key, _, value = opt.partition("=")
+        if key == "#EXTVLCOPT:http-user-agent":
+            headers["User-Agent"] = value.strip()
+        elif key == "#EXTVLCOPT:http-referrer":
+            headers["Referer"] = value.strip()
+    raw_url, _, header_str = url.partition("|")
+    for pair in header_str.split("&"):
+        key, sep, value = pair.partition("=")
+        if sep:
+            headers[key.strip()] = value.strip()
+    return raw_url, headers
 
-    if opts:
-        for opt in opts:
-            if opt.startswith("#EXTVLCOPT:http-user-agent="):
-                headers["User-Agent"] = opt.split("=", 1)[1].strip()
 
+def _uris(text):
+    return [ln.strip() for ln in text.splitlines() if ln.strip() and ln[0] != "#"]
+
+
+def _open(url, headers):
+    return urllib.request.urlopen(
+        urllib.request.Request(url, headers=headers), timeout=8
+    )
+
+
+def _probe(url, headers):
+    with _open(url, headers) as resp:
+        data = resp.read(65536)
+        base = resp.geturl()
+    if b"#EXTM3U" not in data[:1024]:
+        # Raw MPEG-TS: a sync byte every 188 bytes, not just one at the start.
+        return len(data) >= 1880 and all(data[i] == 0x47 for i in range(0, 1880, 188))
+    text = data.decode("utf-8", errors="ignore")
+    if "#EXT-X-STREAM-INF" in text:
+        # Variant URIs follow their STREAM-INF line.
+        variants = _uris(text[text.index("#EXT-X-STREAM-INF"):])
+        if not variants:
+            return False
+        with _open(urljoin(base, variants[0]), headers) as resp:
+            text = resp.read(262144).decode("utf-8", errors="ignore")
+            base = resp.geturl()
+    segments = _uris(text)
+    if not segments:
+        return False
+    # Players start near the live edge; the oldest segment may expire mid-check.
+    with _open(urljoin(base, segments[-1]), headers) as resp:
+        return len(resp.read(8192)) >= 1024
+
+
+def check_stream(url, opts=None):
+    """Return OK, BLOCKED (server refuses this location) or DEAD."""
+    raw_url, headers = stream_request(url, opts)
+    result = DEAD
     for attempt in range(2):
         try:
-            req = urllib.request.Request(raw_url, headers=headers)
-            with urllib.request.urlopen(req, timeout=8) as resp:
-                if resp.status != 200:
-                    return False
-                data = resp.read(16384)
-                if not data:
-                    return False
-                if b"#EXTM3U" in data:
-                    txt = data.decode("utf-8", errors="ignore")
-                    cur_base = resp.geturl()
-                    if "#EXT-X-STREAM-INF" in txt:
-                        sub_urls = [
-                            line.strip()
-                            for line in txt.splitlines()
-                            if line.strip() and not line.startswith("#")
-                        ]
-                        if not sub_urls:
-                            return False
-                        sub_url = urljoin(cur_base, sub_urls[0])
-                        sub_req = urllib.request.Request(sub_url, headers=headers)
-                        with urllib.request.urlopen(sub_req, timeout=8) as sub_resp:
-                            txt = sub_resp.read(32768).decode(
-                                "utf-8", errors="ignore"
-                            )
-                            cur_base = sub_resp.geturl()
-                    segs = [
-                        line.strip()
-                        for line in txt.splitlines()
-                        if line.strip() and not line.startswith("#")
-                    ]
-                    if not segs:
-                        return False
-                    seg_url = urljoin(cur_base, segs[0])
-                    seg_req = urllib.request.Request(seg_url, headers=headers)
-                    with urllib.request.urlopen(seg_req, timeout=8) as seg_resp:
-                        seg_data = seg_resp.read(8192)
-                        return seg_resp.status == 200 and len(seg_data) >= 1024
-                return len(data) >= 1024 and data[:1] == b"\x47"
+            if _probe(raw_url, headers):
+                return OK
+            result = DEAD
+        except urllib.error.HTTPError as exc:
+            result = BLOCKED if exc.code in (403, 451) else DEAD
         except Exception:
-            if attempt == 1:
-                return False
-    return False
+            result = DEAD
+        if attempt == 0:
+            time.sleep(2)
+    return result
 
 
 def format_entry(display_name, url, extinf=None, opts=None):
@@ -183,90 +218,123 @@ def format_entry(display_name, url, extinf=None, opts=None):
         if m and m.group(1):
             tvg_logo = f' tvg-logo="{m.group(1)}"'
 
+    # Publish exactly the headers the check used, in both common notations:
+    # EXTVLCOPT lines and the "url|Header=value" suffix.
+    raw_url, headers = stream_request(url, opts)
     lines = [f'#EXTINF:-1 tvg-name="{display_name}"{tvg_logo}, {display_name}']
-    if opts:
-        for opt in opts:
-            if opt.startswith("#EXTVLCOPT:"):
-                lines.append(opt)
-    lines.append(url)
+    lines.append(f'#EXTVLCOPT:http-user-agent={headers["User-Agent"]}')
+    if "Referer" in headers:
+        lines.append(f'#EXTVLCOPT:http-referrer={headers["Referer"]}')
+    suffix = "&".join(f"{k}={v}" for k, v in headers.items())
+    lines.append(f"{raw_url}|{suffix}")
     return "\n".join(lines)
+
+
+def collect_channels(iptv_channels):
+    """Return [(display name, [source, ...], is_curated)]; sources in upstream order."""
+    by_name = {}
+    for ch in iptv_channels:
+        by_name.setdefault(normalize(ch["name"]), []).append(ch)
+
+    channels = []
+    used = set()
+    for display_name, keys in CURATED_CHANNELS:
+        sources = []
+        for key in dict.fromkeys(normalize(k) for k in keys):
+            if key in by_name and key not in used:
+                used.add(key)
+                sources += by_name[key]
+        if display_name in FALLBACK_STREAMS:
+            sources.append(
+                {"url": FALLBACK_STREAMS[display_name], "extinf": None, "opts": []}
+            )
+        channels.append((display_name, sources, True))
+    for name, sources in by_name.items():
+        if name not in used:
+            clean = re.sub(r"\s*(\([^)]*\)|\[[^\]]*\])", "", sources[0]["name"]).strip()
+            channels.append((clean, sources, False))
+    return channels
+
+
+def check_all(sources):
+    """Check hosts in parallel, but each host one stream at a time.
+
+    Small relays allow few simultaneous connections, so parallel checks make
+    their working streams look dead (and disturb anyone watching).
+    """
+    by_host = {}
+    for src in sources:
+        by_host.setdefault(urlsplit(src["url"]).netloc, []).append(src)
+
+    def reachable(url):
+        parts = urlsplit(url.partition("|")[0])
+        port = parts.port or (443 if parts.scheme == "https" else 80)
+        for _ in range(2):
+            try:
+                socket.create_connection((parts.hostname, port), timeout=8).close()
+                return True
+            except OSError:
+                pass
+        return False
+
+    def check_host(host_sources):
+        # Skip a host that is down at once, not after a timeout per channel.
+        if not reachable(host_sources[0]["url"]):
+            for src in host_sources:
+                src["status"] = DEAD
+            return
+        for src in host_sources:
+            src["status"] = check_stream(src["url"], src["opts"])
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
+        list(ex.map(check_host, by_host.values()))
 
 
 def build_playlist():
     print("Fetching Bulgarian IPTV channels from iptv-org...")
-    iptv_channels = fetch_iptv_org_channels()
-    by_name = {ch["name"].lower(): ch for ch in iptv_channels}
-
-    candidates = []
-    matched_urls = set()
-
-    for display_name, keys in CURATED_CHANNELS:
-        match = None
-        for key in keys:
-            if key in by_name:
-                match = by_name[key]
-                break
-        if match:
-            candidates.append(
-                (display_name, match["url"], match["extinf"], match["opts"], True)
-            )
-            matched_urls.add(match["url"])
-        elif display_name in FALLBACK_STREAMS:
-            candidates.append(
-                (display_name, FALLBACK_STREAMS[display_name], None, [], True)
-            )
-
-    # Also include any additional live channels from iptv-org not in curated list
-    for ch in iptv_channels:
-        if ch["url"] not in matched_urls:
-            clean_name = re.sub(r"\s*\[[^\]]+\]", "", ch["name"]).strip()
-            candidates.append((clean_name, ch["url"], ch["extinf"], ch["opts"], False))
-
-    print(f"Health-checking {len(candidates)} candidate streams...")
-
-    def verify(item):
-        display_name, url, extinf, opts, is_curated = item
-        if check_stream(url, opts):
-            return (display_name, url, extinf, opts, is_curated, True)
-        if display_name in FALLBACK_STREAMS and url != FALLBACK_STREAMS[display_name]:
-            fb_url = FALLBACK_STREAMS[display_name]
-            if check_stream(fb_url, []):
-                return (display_name, fb_url, extinf, [], is_curated, True)
-        return (display_name, url, extinf, opts, is_curated, False)
-
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
-        results = list(ex.map(verify, candidates))
+    channels = collect_channels(fetch_iptv_org_channels())
+    sources = [src for _, srcs, _ in channels for src in srcs]
+    print(f"Health-checking {len(sources)} streams for {len(channels)} channels...")
+    check_all(sources)
 
     entries = []
-    live_curated = 0
-    live_extra = 0
-    for display_name, url, extinf, opts, is_curated, ok in results:
-        if ok:
-            entries.append(format_entry(display_name, url, extinf, opts))
-            if is_curated:
-                live_curated += 1
-                print(f"  ✓ {display_name}")
-            else:
-                live_extra += 1
+    for display_name, srcs, is_curated in channels:
+        # A stream that refuses this machine may be Bulgaria-only and still
+        # play at home, so keep it when nothing better exists.
+        best = next((s for s in srcs if s["status"] == OK), None) or next(
+            (s for s in srcs if s["status"] == BLOCKED), None
+        )
+        if best:
+            entries.append(
+                format_entry(display_name, best["url"], best["extinf"], best["opts"])
+            )
+            mark = "✓" if best["status"] == OK else "? refused here, kept:"
+            print(f"  {mark} {display_name} [{urlsplit(best['url']).netloc}]")
         elif is_curated:
-            print(f"  ✗ {display_name} (Offline)")
+            print(f"  ✗ {display_name} ({'offline' if srcs else 'no known source'})")
 
-    print(
-        f"\nWorking channels: {live_curated} curated + {live_extra} additional = {len(entries)} total"
-    )
+    print(f"\nChannels in playlist: {len(entries)}")
     return entries
 
 
-def update_and_push(push=True):
-    entries = build_playlist()
-    if not entries:
-        print("\nNo working links found. Exiting without updating playlist.")
-        return
-
-    with open("playlist.m3u", "w", encoding="utf-8") as f:
+def write_playlist(entries, path=PLAYLIST_FILE):
+    """Write the playlist unless this run looks broken. Returns True if written."""
+    previous = 0
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            previous = f.read().count("#EXTINF")
+    if not entries or len(entries) < previous * MIN_KEEP_RATIO:
+        print(f"\nOnly {len(entries)} channels (had {previous}); keeping old playlist.")
+        return False
+    with open(path, "w", encoding="utf-8") as f:
         f.write("#EXTM3U\n\n" + "\n\n".join(entries) + "\n")
+    print(f"Updated {path}.")
+    return True
 
-    print("Updated playlist.m3u.")
+
+def update_and_push(push=True):
+    if not write_playlist(build_playlist()):
+        return
 
     if push and not os.environ.get("GITHUB_ACTIONS"):
         print("\nUploading to GitHub...")
