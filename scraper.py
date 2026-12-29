@@ -3,6 +3,7 @@ import os
 import re
 import sys
 import urllib.request
+from urllib.parse import urljoin
 
 IPTV_ORG_BG_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
 DEFAULT_USER_AGENT = (
@@ -135,13 +136,40 @@ def check_stream(url, opts=None):
             with urllib.request.urlopen(req, timeout=8) as resp:
                 if resp.status != 200:
                     return False
-                chunk = resp.read(512)
-                if not chunk:
+                data = resp.read(16384)
+                if not data:
                     return False
-                # Valid HLS playlist or MPEG-TS stream (sync byte 0x47)
-                if b"#EXTM3U" in chunk or chunk[:1] == b"\x47" or len(chunk) >= 128:
-                    return True
-                return False
+                if b"#EXTM3U" in data:
+                    txt = data.decode("utf-8", errors="ignore")
+                    cur_base = resp.geturl()
+                    if "#EXT-X-STREAM-INF" in txt:
+                        sub_urls = [
+                            line.strip()
+                            for line in txt.splitlines()
+                            if line.strip() and not line.startswith("#")
+                        ]
+                        if not sub_urls:
+                            return False
+                        sub_url = urljoin(cur_base, sub_urls[0])
+                        sub_req = urllib.request.Request(sub_url, headers=headers)
+                        with urllib.request.urlopen(sub_req, timeout=8) as sub_resp:
+                            txt = sub_resp.read(32768).decode(
+                                "utf-8", errors="ignore"
+                            )
+                            cur_base = sub_resp.geturl()
+                    segs = [
+                        line.strip()
+                        for line in txt.splitlines()
+                        if line.strip() and not line.startswith("#")
+                    ]
+                    if not segs:
+                        return False
+                    seg_url = urljoin(cur_base, segs[0])
+                    seg_req = urllib.request.Request(seg_url, headers=headers)
+                    with urllib.request.urlopen(seg_req, timeout=8) as seg_resp:
+                        seg_data = seg_resp.read(8192)
+                        return seg_resp.status == 200 and len(seg_data) >= 1024
+                return len(data) >= 1024 and data[:1] == b"\x47"
         except Exception:
             if attempt == 1:
                 return False
