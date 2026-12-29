@@ -1,138 +1,252 @@
+import concurrent.futures
 import os
-from playwright.sync_api import sync_playwright
+import re
+import sys
+import urllib.request
 
-CHANNELS = {
-    # National & General
-    "bTV HD": "https://www.seirsanduk.online/?id=hd-btv-hd&pass=&hash=",
-    "NOVA TV HD": "https://www.seirsanduk.online/?id=hd-nova-tv-hd&pass=&hash=",
-    "Viasat Explore HD": "https://www.seirsanduk.online/?id=hd-viasat-explore-hd&pass=&hash=",
-    "Travel Channel HD": "https://www.seirsanduk.online/?id=hd-travel-channel-hd&pass=&hash=",
-    "BNT 1 HD": "https://www.seirsanduk.online/?id=hd-bnt-1-hd&pass=&hash=",
-    "24 Kitchen HD": "https://www.seirsanduk.online/?id=hd-24-kitchen-hd&pass=&hash=",
-    "BNT 2": "https://www.seirsanduk.online/?id=bnt-2&pass=&hash=",
-    "BNT 3 HD": "https://www.seirsanduk.online/?id=hd-bnt-3-hd&pass=&hash=",
-    "BNT 4": "https://www.seirsanduk.online/?player=12&id=bnt-4&pass=",
-    "Bulgaria ON AIR": "https://www.seirsanduk.online/?id=bulgaria-on-air&pass=&hash=",
-    "Kanal 3": "https://www.seirsanduk.online/?id=kanal-3&pass=&hash=",
-    "Evrokom": "https://www.seirsanduk.online/?id=evrokom&pass=&hash=",
-    "Nova News HD": "https://www.seirsanduk.online/?id=hd-nova-news-hd&pass=&hash=",
-    "Euronews Bulgaria HD": "https://www.seirsanduk.online/?id=hd-euronews-bulgaria-hd&pass=&hash=",
-    "7/8 TV HD": "https://www.seirsanduk.online/?id=hd-78-tv-hd&pass=&hash=",
-    "SKAT": "https://www.seirsanduk.online/?id=skat&pass=&hash=",
-    "VTK": "https://www.seirsanduk.online/?id=vtk&pass=&hash=",
-    
-    # Movies & Entertainment
-    "bTV Comedy HD": "https://www.seirsanduk.online/?id=hd-btv-comedy-hd&pass=&hash=",
-    "bTV Action HD": "https://www.seirsanduk.online/?id=hd-btv-action-hd&pass=&hash=",
-    "bTV Cinema": "https://www.seirsanduk.online/?id=btv-cinema&pass=&hash=",
-    "bTV Story": "https://www.seirsanduk.online/?id=btv-story&pass=&hash=",
-    "Kino Nova HD": "https://www.seirsanduk.online/?id=hd-kino-nova-hd&pass=&hash=",
-    "Diema Family HD": "https://www.seirsanduk.online/?id=hd-diema-family-hd&pass=&hash=",
-    "STAR Channel HD": "https://www.seirsanduk.online/?id=hd-star-channel-hd&pass=&hash=",
-    "STAR Crime HD": "https://www.seirsanduk.online/?id=hd-star-crime-hd&pass=&hash=",
-    "STAR Life HD": "https://www.seirsanduk.online/?id=hd-star-life-hd&pass=&hash=",
-    "Epic Drama HD": "https://www.seirsanduk.online/?player=11&id=hd-epic-drama-hd&pass=",
-    "AXN": "https://www.seirsanduk.online/?id=axn&pass=&hash=",
-    "AXN Black": "https://www.seirsanduk.online/?id=axn-black&pass=&hash=",
-    "AXN White": "https://www.seirsanduk.online/?id=axn-white&pass=&hash=",
-    
-    # Docs & Lifestyle
-    "Discovery Channel HD": "https://www.seirsanduk.online/?id=hd-discovery-channel-hd&pass=&hash=",
-    "Nat Geo HD": "https://www.seirsanduk.online/?id=hd-nat-geo-hd&pass=&hash=",
-    "Nat Geo Wild HD": "https://www.seirsanduk.online/?id=hd-nat-geo-wild-hd&pass=&hash=",
-    "ID Xtra HD": "https://www.seirsanduk.online/?id=hd-id-xtra-hd&pass=&hash=",
-    "Travel TV": "https://www.seirsanduk.online/?id=travel-tv&pass=&hash=",
-    "Food Network HD": "https://www.seirsanduk.online/?id=hd-food-network-hd&pass=&hash=",
-    "TLC": "https://www.seirsanduk.online/?id=tlc&pass=&hash=",
-    "Code Fashion TV HD": "https://www.seirsanduk.online/?id=hd-code-fashion-tv-hd&pass=&hash=",
-    
-    # Music
-    "City TV": "https://www.seirsanduk.online/?id=city-tv&pass=&hash=",
-    "The Voice": "https://www.seirsanduk.online/?id=the-voice&pass=&hash=",
-    "Planeta HD": "https://www.seirsanduk.online/?id=hd-planeta-hd&pass=&hash=",
-    "DSTV": "https://www.seirsanduk.online/?id=dstv&pass=&hash=",
-    
-    # Business
-    "Bloomberg TV": "https://www.seirsanduk.online/?id=bloomberg-tv&pass=&hash=",
-    
-    # Sports
-    "Diema HD": "https://www.seirsanduk.online/?id=hd-diema-hd&pass=&hash=",
-    "Diema Sport HD": "https://www.seirsanduk.online/?id=hd-diema-sport-hd&pass=&hash=",
-    "Diema Sport 2 HD": "https://www.seirsanduk.online/?id=hd-diema-sport-2-hd&pass=&hash=",
-    "Diema Sport 3 HD": "https://www.seirsanduk.online/?id=hd-diema-sport-3-hd&pass=&hash=",
-    "Max Sport 1 HD": "https://www.seirsanduk.online/?id=hd-max-sport-1-hd&pass=&hash=",
-    "Max Sport 2 HD": "https://www.seirsanduk.online/?id=hd-max-sport-2-hd&pass=&hash=",
-    "Max Sport 3 HD": "https://www.seirsanduk.online/?id=hd-max-sport-3-hd&pass=&hash=",
-    "Max Sport 4 HD": "https://www.seirsanduk.online/?id=hd-max-sport-4-hd&pass=&hash=",
-    "Nova Sport HD": "https://www.seirsanduk.online/?id=hd-nova-sport-hd&pass=&hash=",
-    "Ring BG HD": "https://www.seirsanduk.online/?id=hd-ring-bg-hd&pass=&hash=",
-    "Eurosport 1 HD": "https://www.seirsanduk.online/?id=hd-eurosport-1-hd&pass=&hash=",
-    "Eurosport 2 HD": "https://www.seirsanduk.online/?id=hd-eurosport-2-hd&pass=&hash=",
-    "Max One HD": "https://www.seirsanduk.online/?id=hd-max-one-hd&pass=&hash=",
+IPTV_ORG_BG_URL = "https://iptv-org.github.io/iptv/countries/bg.m3u"
+DEFAULT_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+)
+
+# Curated channel list preserving original names and order.
+# Values are candidate matching keys (lowercased) in iptv-org's bg.m3u.
+CURATED_CHANNELS = [
+    ("bTV HD", ["btv (576p)", "btv"]),
+    ("NOVA TV HD", ["nova (bulgaria)", "nova"]),
+    ("Viasat Explore HD", ["viasat explore (bulgaria) (1080p)", "viasat explore"]),
+    ("Travel Channel HD", ["travel channel"]),
+    ("BNT 1 HD", ["bnt 1 (1080p)", "bnt 1"]),
+    ("24 Kitchen HD", ["24 kitchen"]),
+    ("BNT 2", ["bnt 2 (1080p)", "bnt 2"]),
+    ("BNT 3 HD", ["bnt 3 (1080p)", "bnt 3"]),
+    ("BNT 4", ["bnt 4 (1080p)", "bnt 4"]),
+    ("Bulgaria ON AIR", ["bulgaria on air"]),
+    ("Kanal 3", ["kanal 3"]),
+    ("Evrokom", ["eurocom (360p)", "evrokom", "eurocom"]),
+    ("Nova News HD", ["nova news"]),
+    ("Euronews Bulgaria HD", ["euronews bulgaria"]),
+    ("7/8 TV HD", ["7/8 tv"]),
+    ("SKAT", ["skat"]),
+    ("VTK", ["vtk"]),
+    ("bTV Comedy HD", ["btv comedy"]),
+    ("bTV Action HD", ["btv action"]),
+    ("bTV Cinema", ["btv cinema"]),
+    ("bTV Story", ["btv story", "btv lady"]),
+    ("Kino Nova HD", ["kino nova"]),
+    ("Diema Family HD", ["diema family"]),
+    ("STAR Channel HD", ["star channel (bulgaria)", "star channel"]),
+    ("STAR Crime HD", ["star crime"]),
+    ("STAR Life HD", ["star life"]),
+    ("Epic Drama HD", ["epic drama"]),
+    ("AXN", ["axn cee bulgary", "axn"]),
+    ("AXN Black", ["axn black"]),
+    ("AXN White", ["axn white"]),
+    ("Discovery Channel HD", ["discovery channel (bulgaria)", "discovery channel"]),
+    ("Nat Geo HD", ["national geographic (bulgaria)", "national geographic"]),
+    ("Nat Geo Wild HD", ["national geographic wild (bulgaria)", "nat geo wild"]),
+    ("ID Xtra HD", ["id", "id xtra"]),
+    ("Travel TV", ["travel tv (576p)", "travel tv"]),
+    ("Food Network HD", ["food network"]),
+    ("TLC", ["tlc"]),
+    ("Code Fashion TV HD", ["code fashion tv (1080p)", "code fashion tv"]),
+    ("City TV", ["city tv (bulgaria) (576p) [not 24/7]", "city tv"]),
+    ("The Voice", ["the voice (720p)", "the voice"]),
+    ("Planeta HD", ["planeta"]),
+    ("DSTV", ["dstv (bulgaria) (614p) [not 24/7]", "dstv"]),
+    ("Bloomberg TV", ["bloomberg tv bulgaria", "bloomberg tv"]),
+    ("Diema HD", ["diema"]),
+    ("Diema Sport HD", ["diema sport (1080p)", "diema sport"]),
+    ("Diema Sport 2 HD", ["diema sport 2"]),
+    ("Diema Sport 3 HD", ["diema sport 3"]),
+    ("Max Sport 1 HD", ["max sport 1 (720p)", "max sport 1"]),
+    ("Max Sport 2 HD", ["max sport 2 (720p)", "max sport 2"]),
+    ("Max Sport 3 HD", ["max sport 3 (720p)", "max sport 3"]),
+    ("Max Sport 4 HD", ["max sport 4"]),
+    ("Nova Sport HD", ["nova sport"]),
+    ("Ring BG HD", ["ring"]),
+    ("Eurosport 1 HD", ["eurosport 1 bulgaria", "eurosport 1"]),
+    ("Eurosport 2 HD", ["eurosport 2 bulgaria", "eurosport 2"]),
+    ("Max One HD", ["max one"]),
+]
+
+# Direct fallback streams when upstream playlist entries are offline or missing.
+FALLBACK_STREAMS = {
+    "Evrokom": (
+        "https://ektzarevets.invivo.bg/EVROKOM_HD/tracks-v1a1/mono.m3u8"
+        "|Referer=https://www.seirsanduk.online/"
+    ),
 }
 
-def update_and_push():
-    entries = []
-    print(f"Starting playlist update for {len(CHANNELS)} channels...")
-    
-    with sync_playwright() as p:
-        browser = p.chromium.launch(
-    headless=True,
-    args=["--no-sandbox", "--disable-dev-shm-usage"]
-)
-        context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-        )
-        
-        for name, url in CHANNELS.items():
-            page = context.new_page()
-            stream_url = None
 
-            def capture(response):
-                nonlocal stream_url
-                if ".m3u8" in response.url and not stream_url:
-                    stream_url = response.url
+def fetch_iptv_org_channels():
+    req = urllib.request.Request(
+        IPTV_ORG_BG_URL, headers={"User-Agent": DEFAULT_USER_AGENT}
+    )
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        text = resp.read().decode("utf-8", errors="ignore")
 
-            page.on("response", capture)
-            
-            try:
-                page.goto(url, wait_until="domcontentloaded", timeout=15000)
-                page.wait_for_timeout(2000)
-                
-                # Clicks the center of the viewport to start the player
-                page.mouse.click(page.viewport_size['width'] / 2, page.viewport_size['height'] / 2)
-                page.wait_for_timeout(4000) 
-            except Exception as e:
-                pass
-
-            if stream_url:
-                entries.append(
-                    f'#EXTINF:-1 tvg-name="{name}", {name}\n'
-                    f'{stream_url}|Referer=https://www.seirsanduk.online/'
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    channels = []
+    i = 0
+    while i < len(lines):
+        if lines[i].startswith("#EXTINF:"):
+            extinf = lines[i]
+            name = extinf.split(",")[-1].strip()
+            j = i + 1
+            opts = []
+            while j < len(lines) and lines[j].startswith("#"):
+                opts.append(lines[j])
+                j += 1
+            if j < len(lines):
+                channels.append(
+                    {
+                        "name": name,
+                        "extinf": extinf,
+                        "opts": opts,
+                        "url": lines[j],
+                    }
                 )
-                print(f"  ✓ {name}")
+            i = j + 1
+        else:
+            i += 1
+    return channels
+
+
+def check_stream(url, opts=None):
+    headers = {"User-Agent": DEFAULT_USER_AGENT}
+    raw_url = url
+    if "|" in url:
+        raw_url, header_str = url.split("|", 1)
+        for pair in header_str.split("&"):
+            if "=" in pair:
+                k, v = pair.split("=", 1)
+                headers[k.strip()] = v.strip()
+
+    if opts:
+        for opt in opts:
+            if opt.startswith("#EXTVLCOPT:http-user-agent="):
+                headers["User-Agent"] = opt.split("=", 1)[1].strip()
+
+    try:
+        req = urllib.request.Request(raw_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            if resp.status != 200:
+                return False
+            chunk = resp.read(512)
+            if not chunk:
+                return False
+            # Valid HLS playlist or MPEG-TS stream (sync byte 0x47)
+            if b"#EXTM3U" in chunk or chunk[:1] == b"\x47" or len(chunk) >= 128:
+                return True
+            return False
+    except Exception:
+        return False
+
+
+def format_entry(display_name, url, extinf=None, opts=None):
+    tvg_logo = ""
+    if extinf:
+        m = re.search(r'tvg-logo="([^"]*)"', extinf)
+        if m and m.group(1):
+            tvg_logo = f' tvg-logo="{m.group(1)}"'
+
+    lines = [f'#EXTINF:-1 tvg-name="{display_name}"{tvg_logo}, {display_name}']
+    if opts:
+        for opt in opts:
+            if opt.startswith("#EXTVLCOPT:"):
+                lines.append(opt)
+    lines.append(url)
+    return "\n".join(lines)
+
+
+def build_playlist():
+    print("Fetching Bulgarian IPTV channels from iptv-org...")
+    iptv_channels = fetch_iptv_org_channels()
+    by_name = {ch["name"].lower(): ch for ch in iptv_channels}
+
+    candidates = []
+    matched_urls = set()
+
+    for display_name, keys in CURATED_CHANNELS:
+        match = None
+        for key in keys:
+            if key in by_name:
+                match = by_name[key]
+                break
+        if match:
+            candidates.append(
+                (display_name, match["url"], match["extinf"], match["opts"], True)
+            )
+            matched_urls.add(match["url"])
+        elif display_name in FALLBACK_STREAMS:
+            candidates.append(
+                (display_name, FALLBACK_STREAMS[display_name], None, [], True)
+            )
+
+    # Also include any additional live channels from iptv-org not in curated list
+    for ch in iptv_channels:
+        if ch["url"] not in matched_urls:
+            clean_name = re.sub(r"\s*\[[^\]]+\]", "", ch["name"]).strip()
+            candidates.append((clean_name, ch["url"], ch["extinf"], ch["opts"], False))
+
+    print(f"Health-checking {len(candidates)} candidate streams...")
+
+    def verify(item):
+        display_name, url, extinf, opts, is_curated = item
+        if check_stream(url, opts):
+            return (display_name, url, extinf, opts, is_curated, True)
+        if display_name in FALLBACK_STREAMS and url != FALLBACK_STREAMS[display_name]:
+            fb_url = FALLBACK_STREAMS[display_name]
+            if check_stream(fb_url, []):
+                return (display_name, fb_url, extinf, [], is_curated, True)
+        return (display_name, url, extinf, opts, is_curated, False)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+        results = list(ex.map(verify, candidates))
+
+    entries = []
+    live_curated = 0
+    live_extra = 0
+    for display_name, url, extinf, opts, is_curated, ok in results:
+        if ok:
+            entries.append(format_entry(display_name, url, extinf, opts))
+            if is_curated:
+                live_curated += 1
+                print(f"  ✓ {display_name}")
             else:
-                print(f"  ✗ {name} (Failed)")
-                
-            page.close()
-            
-        browser.close()
+                live_extra += 1
+        elif is_curated:
+            print(f"  ✗ {display_name} (Offline)")
 
-    if entries:
-        with open("playlist.m3u", "w", encoding="utf-8") as f:
-            f.write("#EXTM3U\n\n" + "\n\n".join(entries))
+    print(
+        f"\nWorking channels: {live_curated} curated + {live_extra} additional = {len(entries)} total"
+    )
+    return entries
 
+
+def update_and_push(push=True):
+    entries = build_playlist()
+    if not entries:
+        print("\nNo working links found. Exiting without updating playlist.")
+        return
+
+    with open("playlist.m3u", "w", encoding="utf-8") as f:
+        f.write("#EXTM3U\n\n" + "\n\n".join(entries) + "\n")
+
+    print("Updated playlist.m3u.")
+
+    if push and not os.environ.get("GITHUB_ACTIONS"):
         print("\nUploading to GitHub...")
         os.system('git config user.name "TV Server"')
         os.system('git config user.email "tv@server.local"')
         os.system("git add playlist.m3u")
-        os.system('git commit -m "Auto-update tokens from PC"')
-        
-        # Pushes forcefully to override any GitHub-side conflicts
-        os.system("git push --force")
+        os.system('git commit -m "Auto-update playlist"')
+        os.system("git push")
         print("Done! The playlist is live.")
-    else:
-        print("\nNo links captured. Exiting without uploading.")
+
 
 if __name__ == "__main__":
-    update_and_push()
+    no_push = "--no-push" in sys.argv
+    update_and_push(push=not no_push)
