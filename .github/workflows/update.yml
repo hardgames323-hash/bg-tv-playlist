@@ -19,10 +19,12 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Run Scraper
+      - name: Run Scraper (only if SEIRSANDUK_PROXY is configured)
+        if: ${{ secrets.SEIRSANDUK_PROXY != '' }}
         run: python scraper.py --no-push
 
       - name: Save and Upload Playlist
+        if: ${{ secrets.SEIRSANDUK_PROXY != '' }}
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
