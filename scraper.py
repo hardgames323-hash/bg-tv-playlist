@@ -218,15 +218,9 @@ def format_entry(display_name, url, extinf=None, opts=None):
         if m and m.group(1):
             tvg_logo = f' tvg-logo="{m.group(1)}"'
 
-    # Publish exactly the headers the check used, in both common notations:
-    # EXTVLCOPT lines and the "url|Header=value" suffix.
-    raw_url, headers = stream_request(url, opts)
     lines = [f'#EXTINF:-1 tvg-name="{display_name}"{tvg_logo}, {display_name}']
-    lines.append(f'#EXTVLCOPT:http-user-agent={headers["User-Agent"]}')
-    if "Referer" in headers:
-        lines.append(f'#EXTVLCOPT:http-referrer={headers["Referer"]}')
-    suffix = "&".join(f"{k}={v}" for k, v in headers.items())
-    lines.append(f"{raw_url}|{suffix}")
+    lines += [opt for opt in opts or [] if opt.startswith("#EXTVLCOPT:")]
+    lines.append(url)
     return "\n".join(lines)
 
 
