@@ -129,20 +129,23 @@ def check_stream(url, opts=None):
             if opt.startswith("#EXTVLCOPT:http-user-agent="):
                 headers["User-Agent"] = opt.split("=", 1)[1].strip()
 
-    try:
-        req = urllib.request.Request(raw_url, headers=headers)
-        with urllib.request.urlopen(req, timeout=5) as resp:
-            if resp.status != 200:
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(raw_url, headers=headers)
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                if resp.status != 200:
+                    return False
+                chunk = resp.read(512)
+                if not chunk:
+                    return False
+                # Valid HLS playlist or MPEG-TS stream (sync byte 0x47)
+                if b"#EXTM3U" in chunk or chunk[:1] == b"\x47" or len(chunk) >= 128:
+                    return True
                 return False
-            chunk = resp.read(512)
-            if not chunk:
+        except Exception:
+            if attempt == 1:
                 return False
-            # Valid HLS playlist or MPEG-TS stream (sync byte 0x47)
-            if b"#EXTM3U" in chunk or chunk[:1] == b"\x47" or len(chunk) >= 128:
-                return True
-            return False
-    except Exception:
-        return False
+    return False
 
 
 def format_entry(display_name, url, extinf=None, opts=None):
@@ -203,7 +206,7 @@ def build_playlist():
                 return (display_name, fb_url, extinf, [], is_curated, True)
         return (display_name, url, extinf, opts, is_curated, False)
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
         results = list(ex.map(verify, candidates))
 
     entries = []
